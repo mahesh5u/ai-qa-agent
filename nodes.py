@@ -11,7 +11,7 @@ def generate_test_cases_node(state: QAState) -> QAState:
     Requirement:
     {state['requirement_text']}
     """
-    response = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+    response = client.models.generate_content(model="gemini-3.8-flash", contents=prompt)
     return {"generated_test_cases": response.text}
 
 def human_approval_gate(state: QAState) -> QAState:
@@ -25,7 +25,7 @@ def execute_automation_node(state: QAState) -> QAState:
     Test Cases:
     {state['generated_test_cases']}
     """
-    resp = client.models.generate_content(model="gemini-2.5-flash", contents=script_prompt)
+    resp = client.models.generate_content(model="gemini-3.8-flash", contents=script_prompt)
     script_content = resp.text.replace("```python", "").replace("```", "").strip()
     
     with open("test_execution.py", "w") as f:
@@ -46,5 +46,5 @@ def triage_defects_node(state: QAState) -> QAState:
     Analyze the following failed test logs and provide a concise bug triage report with root cause analysis:
     {state['execution_logs']}
     """
-    resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+    resp = client.models.generate_content(model="gemini-3.8-flash", contents=prompt)
     return {"triage_summary": resp.text}

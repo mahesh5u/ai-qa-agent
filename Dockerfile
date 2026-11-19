@@ -1,6 +1,6 @@
 FROM python:3.11-slim
 
-# Install system dependencies required by Playwright & Chromium
+# Install system dependencies required by Chromium
 RUN apt-get update && apt-get install -y \
     wget \
     gnupg \
@@ -25,10 +25,11 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Install Playwright browsers inside the container
-RUN playwright install chromium
+# Automatically download the exact browser binaries that match your installed playwright version
+RUN playwright install --with-deps chromium
 
 COPY . .
 
-# Cloud Run injects the $PORT environment variable, bind uvicorn to it
-CMD exec uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}
+EXPOSE 8080
+
+CMD exec uvicorn main:app --host 0.0.0.0 --port ${PORT:-8080}
