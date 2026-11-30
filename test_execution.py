@@ -47,7 +47,7 @@ def test_successful_login_with_valid_credentials(page):
     """
     # Preconditions: A valid user account exists with known username and password.
     valid_username = "testuser@example.com"
-    valid_password = "SecureP@ssw0rd1"
+    valid_password = "demo-valid-password"
 
     # Given the user is on the login page
     page.goto(f"{BASE_URL}{LOGIN_PATH}")
@@ -55,7 +55,7 @@ def test_successful_login_with_valid_credentials(page):
 
     # When the user enters a valid username "testuser@example.com" in the username field
     page.locator(USERNAME_FIELD).fill(valid_username)
-    # And the user enters a valid password "SecureP@ssw0rd1" in the password field
+    # And the user enters a valid password "demo-valid-password" in the password field
     page.locator(PASSWORD_FIELD).fill(valid_password)
     # And the user clicks the "Login" button
     page.locator(LOGIN_BUTTON).click()
@@ -76,9 +76,9 @@ def test_successful_login_with_valid_credentials(page):
 
 @pytest.mark.login
 @pytest.mark.parametrize("username, password, error_message", [
-    ("invalid@example.com", "SecureP@ssw0rd1", "Invalid username or password."),
-    ("testuser@example.com", "WrongP@ssw0rd", "Invalid username or password."),
-    ("invalid@example.com", "WrongP@ssw0rd", "Invalid username or password."),
+    ("invalid@example.com", "demo-valid-password", "Invalid username or password."),
+    ("testuser@example.com", "demo-invalid-password", "Invalid username or password."),
+    ("invalid@example.com", "demo-invalid-password", "Invalid username or password."),
 ])
 def test_unsuccessful_login_with_invalid_credentials(page, username, password, error_message):
     """
@@ -112,7 +112,7 @@ def test_unsuccessful_login_with_empty_username_field(page):
     Scenario: Unsuccessful Login with Empty Username Field
     Verifies that the system handles attempts to log in with an empty username field.
     """
-    valid_password = "SecureP@ssw0rd1"
+    valid_password = "demo-valid-password"
 
     # Given the user is on the login page
     page.goto(f"{BASE_URL}{LOGIN_PATH}")
@@ -120,7 +120,7 @@ def test_unsuccessful_login_with_empty_username_field(page):
 
     # When the user leaves the username field empty
     page.locator(USERNAME_FIELD).fill("") # Explicitly empty
-    # And the user enters a valid password "SecureP@ssw0rd1" in the password field
+    # And the user enters a valid password "demo-valid-password" in the password field
     page.locator(PASSWORD_FIELD).fill(valid_password)
     # And the user clicks the "Login" button
     page.locator(LOGIN_BUTTON).click()
@@ -195,7 +195,7 @@ def test_account_locked_disabled_login_attempt(page):
     """
     # Preconditions: A user account "lockeduser@example.com" is set to a locked or disabled state.
     locked_username = "lockeduser@example.com"
-    valid_password = "SecureP@ssw0rd1" # Assuming the password itself is correct
+    valid_password = "demo-valid-password" # Assuming the password itself is correct
 
     # Given a user account "lockeduser@example.com" is locked or disabled
     # (This state must be managed by the test environment or pre-configured in the app)
@@ -205,7 +205,7 @@ def test_account_locked_disabled_login_attempt(page):
 
     # When the user enters "lockeduser@example.com" in the username field
     page.locator(USERNAME_FIELD).fill(locked_username)
-    # And the user enters a valid password "SecureP@ssw0rd1" in the password field
+    # And the user enters a valid password "demo-valid-password" in the password field
     page.locator(PASSWORD_FIELD).fill(valid_password)
     # And the user clicks the "Login" button
     page.locator(LOGIN_BUTTON).click()
@@ -263,13 +263,13 @@ def test_password_visibility_toggle(page):
     Verifies that a password visibility toggle (eye icon) functions correctly,
     allowing users to see/hide their entered password.
     """
-    password_text = "MySecretP@ss"
+    password_text = "demo-toggle-password"
 
     # Given the user is on the login page
     page.goto(f"{BASE_URL}{LOGIN_PATH}")
     expect(page).to_have_url(f"{BASE_URL}{LOGIN_PATH}")
 
-    # When the user enters a password "MySecretP@ss" in the password field
+    # When the user enters a password "demo-toggle-password" in the password field
     page.locator(PASSWORD_FIELD).fill(password_text)
     expect(page.locator(PASSWORD_FIELD)).to_have_attribute("type", "password")
 
@@ -278,7 +278,7 @@ def test_password_visibility_toggle(page):
     expect(page.locator(PASSWORD_TOGGLE_BUTTON)).to_be_visible()
     page.locator(PASSWORD_TOGGLE_BUTTON).click()
 
-    # Then the password field should display the text "MySecretP@ss"
+    # Then the password field should display the text "demo-toggle-password"
     expect(page.locator(PASSWORD_FIELD)).to_have_attribute("type", "text")
     expect(page.locator(PASSWORD_FIELD)).to_have_value(password_text)
 
